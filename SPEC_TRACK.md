@@ -56,10 +56,10 @@ Mỗi doc đều có mục **"Spec vs reality"** điền sau khi đo: chỗ nào
 ## 4. Nhịp làm (spec-first, không phải spec-sau)
 
 ```
-Ngày 1 của tuần  -> viết design doc (draft) + interface + failure mode
+Ngày 1 của mốc  -> viết design doc (draft) + interface + failure mode
 Ngày 2-4         -> code theo doc, TDD
 Ngày 5           -> đo, điền "Spec vs reality", cập nhật ADR
-Cuối tuần        -> review doc như review code (checklist dưới)
+Cuối mốc        -> review doc như review code (checklist dưới)
 ```
 
 Quy tắc: **không code API/model trước khi có interface + failure mode trong doc.**
@@ -122,6 +122,6 @@ Thêm 3 dòng ngay dưới phần Problem:
 ## 8. Liên kết
 
 - Plan từng project: `01-fraud-detection/PLAN.md`, `02-rag-agent/PLAN.md`, `03-mlops/PLAN.md`.
-- Nhịp tuần + skill: `EXECUTION_PLAYBOOK.md`.
+- Nhịp mốc + skill: `EXECUTION_PLAYBOOK.md`.
 - Thị trường: `../IS_CAREER_MARKET_2026.md`.
 - Template: `docs/design/000-template.md`, `docs/adr/000-template.md` trong mỗi repo.

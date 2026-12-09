@@ -29,7 +29,7 @@ Project của bạn phải chứng minh **dòng giữa**: tự chia việc, tự
 
 | Dấu hiệu junior thật | Artifact bắt buộc | Điều kiện pass |
 |---|---|---|
-| Tự chia việc từ mục tiêu | `docs/superpowers/plans/`, `reports/week-XX.md` | có kế hoạch tuần + quyết định ghi lại |
+| Tự chia việc từ mục tiêu | `docs/superpowers/plans/`, `reports/m<N>-report.md` | có kế hoạch mốc + quyết định ghi lại |
 | Tự kiểm chứng | `tests/`, CI | ≥20 test, lint sạch, CI xanh trên GitHub |
 | Debug dữ liệu, không đoán | `docs/leakage_audit.md`, `reports/` | mỗi kết luận có số đo được |
 | Bàn giao được | README, runbook, design doc | người khác chạy được theo README trong 10 phút |
@@ -97,9 +97,9 @@ người đọc tự suy ra quy mô lớn hơn thực tế.**
 
 ---
 
-## 6. Áp dụng ngay cho tuần 2
+## 6. Áp dụng ngay cho M2
 
-| Việc tuần 2 | Map tới JD nào |
+| Việc M2 | Map tới JD nào |
 |---|---|
 | Chuyển sang IEEE-CIS (590k, card/merchant/device) | "xử lý dữ liệu lớn", "entity" — JD data nào cũng có |
 | Entity-aware split (cùng thẻ không nằm 2 bên) | câu hỏi phỏng vấn fraud/risk thật |
@@ -107,5 +107,5 @@ người đọc tự suy ra quy mô lớn hơn thực tế.**
 | XGBoost + so sánh bằng CI | "ML model" |
 | ADR 002 | "tài liệu thiết kế" |
 
-Nếu tuần 2 xong mà chưa có bảng ablation + entity split, thì project **chưa vượt** JD junior
+Nếu M2 xong mà chưa có bảng ablation + entity split, thì project **chưa vượt** JD junior
 data ở VN — nó mới ngang.

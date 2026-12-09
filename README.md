@@ -70,7 +70,7 @@ fraud model.
 
 ## Writing (planned, not yet published)
 
-- Leakage in fraud detection: why random splits lie — from P1 week 1
+- Leakage in fraud detection: why random splits lie — from P1 M1
 - RAG evaluation notes: prompt cannot fix retrieval — from P2
 - Canary vs shadow deploys — from P3
 
@@ -78,8 +78,8 @@ fraud model.
 
 ## How I work
 
-See [`EXECUTION_PLAYBOOK.md`](./EXECUTION_PLAYBOOK.md): the weekly loop, which
-Superpowers skill fires at which step, and the definition of a finished week.
+See [`EXECUTION_PLAYBOOK.md`](./EXECUTION_PLAYBOOK.md): the per-milestone loop, which
+Superpowers skill fires at which step, and the definition of a finished milestone.
 
 Every project here is written **spec-first**: design docs and ADRs land before the
 code and get a *Spec vs reality* section after measurement. See

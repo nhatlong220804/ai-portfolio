@@ -1,7 +1,7 @@
 # P0 — Portfolio Index & Packaging
 
 **Repo:** `ai-portfolio`
-**Thời lượng:** cập nhật dần; hoàn thiện tuần 13–14 (2 tuần)
+**Thời lượng:** cập nhật dần; hoàn thiện M13–14 (2 mốc)
 **Vai trò:** người kể chuyện kỹ thuật (technical storyteller)
 
 > Repo này không chứa model. Nó là **trang bìa** khiến recruiter click vào 3 repo còn lại.
@@ -113,9 +113,9 @@ Cấu trúc cố định `projects/pX-*.md`:
 
 ---
 
-## 5. 2-week packaging plan
+## 5. Packaging milestones
 
-### Tuần 13 — Viết & đo
+### M13 — Viết & đo
 | Ngày | Việc |
 |---|---|
 | 1 | Chốt số thật từ 3 repo; điền bảng metric; kiểm tra mọi số có nguồn |
@@ -124,7 +124,7 @@ Cấu trúc cố định `projects/pX-*.md`:
 | 4 | Viết `projects/p2-rag.md` |
 | 5 | Viết `projects/p3-mlops.md` |
 
-### Tuần 14 — Hình ảnh, video, CV, apply
+### M14 — Hình ảnh, video, CV, apply
 | Ngày | Việc |
 |---|---|
 | 1 | Vẽ 3 architecture (draw.io/Excalidraw), xuất PNG |
