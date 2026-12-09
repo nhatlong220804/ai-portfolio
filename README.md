@@ -79,6 +79,10 @@ fraud model.
 See [`EXECUTION_PLAYBOOK.md`](./EXECUTION_PLAYBOOK.md): the weekly loop, which
 Superpowers skill fires at which step, and the definition of a finished week.
 
+Every project here is written **spec-first**: design docs and ADRs land before the
+code and get a *Spec vs reality* section after measurement. See
+[`SPEC_TRACK.md`](./SPEC_TRACK.md).
+
 ## Layout
 
 ```
