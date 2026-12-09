@@ -1,5 +1,7 @@
 # Nguyen Hong Nhat Long
 
+[![link-check](https://github.com/nhatlong220804/ai-portfolio/actions/workflows/link-check.yml/badge.svg)](https://github.com/nhatlong220804/ai-portfolio/actions/workflows/link-check.yml)
+
 **AI / Data Engineer** — production ML, retrieval systems, data pipelines.
 
 Ho Chi Minh City, Vietnam · [Email] · [LinkedIn] · [CV](./cv/)
@@ -66,11 +68,11 @@ fraud model.
 
 ---
 
-## Writing
+## Writing (planned, not yet published)
 
-- [Leakage in fraud detection: why random splits lie](./writing/leakage-in-fraud.md)
-- [RAG evaluation notes: prompt cannot fix retrieval](./writing/rag-eval-notes.md)
-- [Canary vs shadow deploys](./writing/canary-vs-shadow.md)
+- Leakage in fraud detection: why random splits lie — from P1 week 1
+- RAG evaluation notes: prompt cannot fix retrieval — from P2
+- Canary vs shadow deploys — from P3
 
 ---
 
