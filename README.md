@@ -74,6 +74,11 @@ fraud model.
 
 ---
 
+## How I work
+
+See [`EXECUTION_PLAYBOOK.md`](./EXECUTION_PLAYBOOK.md): the weekly loop, which
+Superpowers skill fires at which step, and the definition of a finished week.
+
 ## Layout
 
 ```
