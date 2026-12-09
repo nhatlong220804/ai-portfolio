@@ -104,7 +104,8 @@ Cấu trúc cố định `projects/pX-*.md`:
 2. **Constraint** — thời gian, dữ liệu, chi phí.
 3. **Architecture** — ảnh + 1 đoạn.
 4. **What I measured** — bảng metric, kèm baseline.
-5. **What failed / trade-off** — 3 gạch, đây là phần tạo niềm tin.
+5. **Design** — link tới design doc + ADR; 1 câu nói spec đã sai ở đâu sau khi đo.
+6. **What failed / trade-off** — 3 gạch, đây là phần tạo niềm tin.
 6. **What I'd do differently** — 2 gạch.
 7. **Links** — repo, demo, notebook, model card.
 
