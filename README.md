@@ -1,95 +1,109 @@
 # Nguyen Hong Nhat Long
 
-[![link-check](https://github.com/nhatlong220804/ai-portfolio/actions/workflows/link-check.yml/badge.svg)](https://github.com/nhatlong220804/ai-portfolio/actions/workflows/link-check.yml)
+[![ci](https://github.com/nhatlong220804/fraud-detection-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/nhatlong220804/fraud-detection-platform/actions/workflows/ci.yml)
 
-**AI / Data Engineer** — production ML, retrieval systems, data pipelines.
+**AI / Data Engineer** — Ho Chi Minh City.
 
-Ho Chi Minh City, Vietnam · [Email] · [LinkedIn] · [CV](./cv/)
-
-I build systems that are measured, monitored and deployable — not notebooks.
-
----
-
-## Projects
-
-### 1. Fraud Detection & Risk Scoring — [`fraud-detection-platform`](https://github.com/nhatlong220804/fraud-detection-platform)
-
-XGBoost + calibration + cost-based decision threshold on 590k transactions with a
-time-based split.
-
-`PR-AUC —` · `recall@1%FPR —` · `p95 — ms` · `— RPS`
-`Python` `XGBoost` `FastAPI` `Redis` `MLflow` `Docker`
-
-### 2. Production RAG + Agent — [`rag-banking-assistant`](https://github.com/nhatlong220804/rag-banking-assistant)
-
-Hybrid retrieval with page-level citations, calibrated refusal, and an agent with
-read-only SQL + document tools over 200+ policy PDFs.
-
-`recall@5 —` · `citation precision —` · `judge kappa —` · `$— / query`
-`Python` `Qdrant` `BM25` `FastAPI` `LLM`
-
-### 3. MLOps Platform — [`mlops-fraud-platform`](https://github.com/nhatlong220804/mlops-fraud-platform)
-
-Canary deploys, automated rollback, drift monitoring and a retraining gate for the
-fraud model.
-
-`lead time — min` · `rollback MTTR — min` · `$— / 1k predictions`
-`GitHub Actions` `MLflow` `Prometheus` `Terraform` `Azure`
-
-> Metrics are intentionally blank until measured. Each repo links to the measured
-> report (`reports/`) — no invented numbers.
+I build systems that are measured, deployed and honest about what they cannot do.
+Three projects, each with a report that anyone can rerun.
 
 ---
 
-## Results
+## 1. Fraud detection and risk scoring
 
-| Project | Problem | Primary metric | Result | What it taught me |
-|---|---|---|---|---|
-| P1 | Imbalanced fraud scoring | PR-AUC, recall@1%FPR | — | Leakage and cost thresholds matter more than model choice |
-| P2 | Answers users can verify | recall@5, citation precision | — | Retrieval failures cannot be prompted away |
-| P3 | Safe model lifecycle | MTTR, lead time | — | A gate and a rollback are worth more than a better model |
+[`fraud-detection-platform`](https://github.com/nhatlong220804/fraud-detection-platform) ·
+[design doc](https://github.com/nhatlong220804/fraud-detection-platform/blob/main/docs/design/001-scoring-service.md) ·
+[model card](https://github.com/nhatlong220804/fraud-detection-platform/blob/main/docs/model_card.md)
 
----
+590,540 card transactions over 183 days, 3.5% fraud. XGBoost, time-based split, an API
+that returns a decision and the fields that drove it.
 
-## What I'd do next
+| Measured | Value |
+|---|---|
+| PR-AUC | 0.5109, 95% CI [0.4956, 0.5306] |
+| Recall at 1% false positives | 0.4346 |
+| Throughput / latency | 607 req/s, p95 118 ms |
+| Drift | 9 of 394 features above PSI 0.25 |
 
-- **P1** — add graph features to catch fraud rings, and measure the lift against the tabular baseline.
-- **P2** — fine-tune a Vietnamese reranker and report the delta against the off-the-shelf cross-encoder.
-- **P3** — statistical comparison of canary vs shadow detection latency across simulated incidents.
+Two things this project taught me, both measured rather than assumed:
 
----
+- A random split inflates recall@1%FPR by 12.9 points on the small dataset I started
+  with, while PR-AUC moves 1.6. If I had only reported PR-AUC, the split mistake would
+  have been invisible.
+- Letting the model see raw card ids adds 3.6 PR-AUC points under a random split and
+  nothing under a time split. That is memorisation of the card, so entity ids are out of
+  the feature set.
 
-## Stack
+Known gaps: p95 misses the 100 ms target, and the review band collapsed to zero width
+because the capacity bound equalled the block threshold.
 
-- **Data** — Python, SQL, pandas, PySpark, PostgreSQL, Delta Lake
-- **ML** — scikit-learn, XGBoost, calibration, SHAP, evaluation design
-- **LLM** — RAG, hybrid retrieval, embeddings, citation validation, MCP
-- **Platform** — Docker, GitHub Actions, MLflow, Prometheus, Grafana, Terraform, Azure
+## 2. Policy assistant with citations
 
----
+[`rag-banking-assistant`](https://github.com/nhatlong220804/rag-banking-assistant) ·
+[retrieval report](https://github.com/nhatlong220804/rag-banking-assistant/blob/main/reports/m1-retrieval.md) ·
+[answer report](https://github.com/nhatlong220804/rag-banking-assistant/blob/main/reports/m2-answer.md)
 
-## Writing (planned, not yet published)
+61 policy PDFs (synthetic, generated because real bank policies cannot be
+redistributed), 330 chunks, 130 evaluation questions. BM25 plus dense retrieval, routed by
+question type, extractive answers with page-level citations and a refusal path.
 
-- Leakage in fraud detection: why random splits lie — from P1 M1
-- RAG evaluation notes: prompt cannot fix retrieval — from P2
-- Canary vs shadow deploys — from P3
+| Measured | Value |
+|---|---|
+| Recall@5, questions naming a document | 0.566 |
+| Recall@5, questions that do not | 0.910 |
+| Citation precision (top-1) | 0.525 |
+| Refusal on out-of-scope questions | 70% |
+
+The finding I did not expect: dense retrieval scores **zero** when the question contains
+a document id, because an id is not a paraphrase. Fusing both indexes unconditionally cost
+36 points of recall there. Routing identifier questions to BM25 and the rest to hybrid is
+the only configuration that is not worse than its best component on either half.
+
+Known gaps: the answerer is extractive, so it cannot hallucinate — which means these
+numbers are a floor, not a substitute for judge-based evaluation.
+
+## 3. Release platform for the fraud model
+
+[`mlops-fraud-platform`](https://github.com/nhatlong220804/mlops-fraud-platform) ·
+[ADR](https://github.com/nhatlong220804/mlops-fraud-platform/blob/main/docs/adr/001-registry-gate.md) ·
+[SLO](https://github.com/nhatlong220804/mlops-fraud-platform/blob/main/docs/slo.md)
+
+A SQLite registry with staging and production stages, an append-only event log, rollback,
+and a gate that refuses a retrained model when either PR-AUC or recall at 1% FPR drops more
+than 0.01.
+
+The platform does not own the training code. It runs the model repo's training entrypoint
+and reads the artefact, so there is one implementation and its interface is a file, not a
+function call.
+
+| Measured | Value |
+|---|---|
+| Retrain runs | promoted on first release, then delta 0.0000 |
+| Gate | rejects on a 0.01 metric regression; missing metrics reject too |
+| Tests | 25 |
+
+Known gaps: no manual approval step, no scheduler, and the canary rules are tested but not
+wired to real traffic.
 
 ---
 
 ## How I work
 
-See [`EXECUTION_PLAYBOOK.md`](./EXECUTION_PLAYBOOK.md): the per-milestone loop, which
-Superpowers skill fires at which step, and the definition of a finished milestone.
+Each repo is built spec-first: a design doc and ADRs land before the code, and every report
+can be reproduced by running a script. Commits are small and pushed while working, not
+dumped at the end.
 
-Every project here is written **spec-first**: design docs and ADRs land before the
-code and get a *Spec vs reality* section after measurement. See
-[`SPEC_TRACK.md`](./SPEC_TRACK.md).
+- [Execution playbook](https://github.com/nhatlong220804/ai-portfolio/blob/main/EXECUTION_PLAYBOOK.md) — per-milestone loop, commit and push rules.
+- [Spec track](https://github.com/nhatlong220804/ai-portfolio/blob/main/SPEC_TRACK.md) — what makes a design doc a design doc.
+- [JD calibration](https://github.com/nhatlong220804/ai-portfolio/blob/main/JD_CALIBRATION.md) — why every deliverable maps to a job requirement.
 
-## Layout
+## Stack
 
-```
-assets/     # architecture diagrams, demo GIFs
-projects/   # one deep page per project
-writing/    # short technical notes
-cv/         # exported CV PDFs
-```
+Python, pandas, scikit-learn, XGBoost, FastAPI, Docker, GitHub Actions, SQLite,
+BM25, fastembed, PyMuPDF.
+
+## What I would do next
+
+- P2: an LLM adapter behind the current answerer interface, so hallucination can be measured.
+- P3: wire the canary rules to real traffic and add a manual approval gate.
+- P1: Redis for the velocity store, which is currently per-process.
