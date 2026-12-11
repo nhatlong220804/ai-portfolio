@@ -24,6 +24,8 @@ that returns a decision and the fields that drove it.
 | Recall at 1% false positives | 0.4346 |
 | Throughput / latency | 607 req/s, p95 118 ms |
 | Drift | 9 of 394 features above PSI 0.25 |
+| Block rate shipped | 2.4% blocked, 2.3% reviewed (cost curve wanted 13.3%) |
+| Tests | 77 |
 
 Two things this project taught me, both measured rather than assumed:
 
@@ -34,8 +36,13 @@ Two things this project taught me, both measured rather than assumed:
   nothing under a time split. That is memorisation of the card, so entity ids are out of
   the feature set.
 
-Known gaps: p95 misses the 100 ms target, and the review band collapsed to zero width
-because the capacity bound equalled the block threshold.
+Known gaps: p95 misses the 100 ms target. The cost-optimal threshold blocks 13.3% of
+traffic, which is not deployable, so the shipped policy fixes a 2% block capacity instead and
+pays for it with recall: 43.0% against 71.7% at the cost threshold. That trade-off is the
+point, not a footnote.
+
+Under a dead Redis, 200 of 200 requests returned 200 with `degraded: true`. Before the fix,
+none were flagged, which is the quiet version of the same outage.
 
 ## 2. Policy assistant with citations
 
@@ -70,7 +77,8 @@ numbers are a floor, not a substitute for judge-based evaluation.
 
 A SQLite registry with staging and production stages, an append-only event log, rollback,
 and a gate that refuses a retrained model when either PR-AUC or recall at 1% FPR drops more
-than 0.01.
+than 0.01. Promotion can require a named approver, and a weekly job runs the whole decision
+path as a dry run inside a protected environment.
 
 The platform does not own the training code. It runs the model repo's training entrypoint
 and reads the artefact, so there is one implementation and its interface is a file, not a
@@ -80,10 +88,11 @@ function call.
 |---|---|
 | Retrain runs | promoted on first release, then delta 0.0000 |
 | Gate | rejects on a 0.01 metric regression; missing metrics reject too |
-| Tests | 25 |
+| Approval | without an approver the run stops at `awaiting-approval` |
+| Tests | 28 |
 
-Known gaps: no manual approval step, no scheduler, and the canary rules are tested but not
-wired to real traffic.
+Known gaps: the scheduled job runs a dry run because a fresh runner has neither data nor
+the model repo, and the canary rules are tested but not wired to live traffic.
 
 ---
 
